@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Company Name - Products</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, Helvetica, sans-serif; color: #333; line-height: 1.6; }
+        
+        /* 导航 */
+        nav { background: #1a1a2e; color: white; padding: 0; position: sticky; top: 0; z-index: 1000; }
+        nav .container { display: flex; justify-content: space-between; align-items: center; padding: 0 40px; }
+        
+        /* 品牌区：Logo + 公司名 */
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .logo { height: 40px; width: auto; display: block; }
+        
+        /* 公司名字体：更大 + 艺术字体 */
+        .company-name {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+        
+        /* 主导航 */
+        .nav-links { display: flex; align-items: center; }
+        .nav-links a { 
+            color: white; 
+            text-decoration: none; 
+            margin-left: 30px; 
+            font-size: 14px;
+            padding: 15px 0;
+            position: relative;
+        }
+        .nav-links a:hover { color: #4a9eff; }
+        
+        /* 二级导航（下拉菜单） */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #2a2a4e;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            z-index: 1001;
+            border-radius: 4px;
+        }
+        .dropdown-content a {
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            margin-left: 0;
+            font-size: 13px;
+        }
+        .dropdown-content a:hover { background-color: #3a3a6e; }
+        .dropdown:hover .dropdown-content { display: block; }
+        
+        /* 主视觉 - 全宽 */
+        .hero { 
+            background: linear-gradient(135deg, #f0f4f8 0%, #e0e8f0 100%); 
+            padding: 100px 40px; 
+            text-align: center; 
+            width: 100%;
+        }
+        .hero h1 { font-size: 42px; margin-bottom: 20px; color: #1a1a2e; }
+        .hero p { font-size: 20px; color: #555; max-width: 800px; margin: 0 auto; }
+        
+        /* 通用区块 - 全宽 */
+        section { padding: 80px 40px; width: 100%; }
+        section h2 { text-align: center; font-size: 32px; margin-bottom: 50px; color: #1a1a2e; }
+        
+        /* 产品网格 - 2x2 布局，更大的卡片 */
+        .product-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 40px; 
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .product-card { 
+            border: 1px solid #e0e0e0; 
+            border-radius: 12px; 
+            overflow: hidden; 
+            transition: transform 0.3s, box-shadow 0.3s;
+            background: white;
+            cursor: pointer;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .product-card img { 
+            width: 100%; 
+            height: 400px; 
+            object-fit: cover; 
+            background: #f5f5f5; 
+        }
+        .product-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .product-card .info { padding: 25px; }
+        .product-card h3 { font-size: 22px; margin-bottom: 12px; color: #1a1a2e; }
+        .product-card p { font-size: 16px; color: #666; line-height: 1.8; }
+        
+        /* 简介 - 全宽 */
+        .about { 
+            background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%); 
+            width: 100%;
+        }
+        .about-content { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            text-align: center; 
+            font-size: 17px; 
+            line-height: 1.9;
+        }
+        
+        /* 联系方式 - 全宽 */
+        .contact { width: 100%; background: #f8f9fa; }
+        .contact-info { 
+            text-align: center; 
+            font-size: 18px; 
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .contact-info p { margin-bottom: 15px; color: #333; }
+        .contact-info strong { color: #1a1a2e; }
+        
+        /* 页脚 - 全宽 */
+        footer { 
+            background: #1a1a2e; 
+            color: #aaa; 
+            text-align: center; 
+            padding: 30px 40px; 
+            font-size: 14px; 
+            width: 100%;
+        }
+        
+        /* 响应式 */
+        @media (max-width: 900px) {
+            .product-grid { grid-template-columns: 1fr; }
+            nav .container { padding: 0 20px; }
+            .hero, section { padding-left: 20px; padding-right: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航 -->
+    <nav>
+        <div class="container">
+            <div class="brand">
+                <img src="logo.jpg" alt="Company Logo" class="logo">
+                <span class="company-name">XIAMEN XMHUAMIN PACKAGING</span>
+            </div>
+            <div class="nav-links">
+                <!-- Products 二级菜单 -->
+                <div class="dropdown">
+                    <a href="#products">Products ▼</a>
+                    <div class="dropdown-content">
+                        <a href="#paper-bag">Paper Bag</a>
+                        <a href="#paper-box">Paper Box</a>
+                        <a href="#shopping-bag">Reusable Shopping Bag</a>
+                        <a href="#pp-non-woven-bag">PP Non Woven Bag</a>
+                        <a href="#pp-woven-bag">PP Woven Bag</a>
+                        <a href="#travel-organizer">Travel Organizer</a>
+                    </div>
+                </div>
+                
+                <!-- About 无二级菜单 -->
+                <a href="#about">About</a>
+                
+                <!-- Contact 无二级菜单 -->
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主视觉 -->
+    <div class="hero">
+        <h1>Your Trusted Partner for All Kinds of Bags</h1>
+        <p>Quality products, reliable service, competitive prices. Serving customers worldwide since 2012.</p>
+    </div>
+
+    <!-- 产品展示 -->
+    <section id="products">
+        <h2>Our Products</h2>
+        <div class="product-grid">
+            <!-- 产品 1 -->
+            <a href="product1-detail.html" class="product-card-link">
+                <div class="product-card" id="paper-bag">
+                    <img src="product1.jpg" alt="Paper Bag">
+                    <div class="info">
+                        <h3>PAPER BAG</h3>
+                        <p>Premium quality paper bags available in various sizes and finishes. Eco-friendly, customizable printing options, perfect for retail, shopping, and gift packaging. Made from recycled materials with sturdy handles.</p>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- 产品 2 -->
+            <a href="product2-detail.html" class="product-card-link">
+                <div class="product-card" id="paper-box">
+                    <img src="product2.jpg" alt="Paper Box">
+                    <div class="info">
+                        <h3>PAPER BOX</h3>
+                        <p>High-quality paper boxes for gift packaging, retail, and storage. Customizable sizes, colors, and printing. Eco-friendly materials with elegant finishes. Perfect for cosmetics, jewelry, food, and promotional items.</p>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- 产品 3 -->
+            <a href="product3-detail.html" class="product-card-link">
+                <div class="product-card" id="shopping-bag">
+                    <img src="product3.jpg" alt="Reusable Shopping Bag">
+                    <div class="info">
+                        <h3>REUSABLE SHOPPING BAG</h3>
+                        <p>Durable and eco-friendly reusable shopping bags. Made from non-woven fabric, cotton, or canvas. Foldable design for easy storage. Ideal for supermarkets, promotions, and everyday use. Customizable with your logo.</p>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- 产品 4 -->
+            <a href="product4-detail.html" class="product-card-link">
+                <div class="product-card" id="pp-non-woven-bag">
+                    <img src="product4.jpg" alt="PP Non Woven Bag">
+                    <div class="info">
+                        <h3>PP NON WOVEN BAG</h3>
+                        <p>Eco-friendly polypropylene non-woven bags. Lightweight, breathable, and recyclable. Perfect for shopping, promotions, and packaging. Available in various colors and sizes with custom printing options. Durable and cost-effective.</p>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- 产品 5 -->
+            <a href="product5-detail.html" class="product-card-link">
+                <div class="product-card" id="pp-woven-bag">
+                    <img src="product5.jpg" alt="PP Woven Bag">
+                    <div class="info">
+                        <h3>PP WOVEN BAG</h3>
+                        <p>Heavy-duty polypropylene woven bags. Superior strength and durability for demanding applications. Water-resistant and tear-resistant. Ideal for industrial, agricultural, and bulk packaging. Reusable and recyclable.</p>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- 产品 6 -->
+            <a href="product6-detail.html" class="product-card-link">
+                <div class="product-card" id="travel-organizer">
+                    <img src="product6.jpg" alt="Travel Organizer">
+                    <div class="info">
+                        <h3>TRAVEL ORGANIZER</h3>
+                        <p>Multi-functional travel organizers and packing cubes. Water-resistant materials, multiple compartments for efficient packing. Perfect for business trips, vacations, and outdoor adventures. Compact and lightweight design.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- 公司简介 -->
+    <section id="about" class="about">
+        <h2>About Us</h2>
+        <div class="about-content">
+            <p><strong>Xmhuamin bags — Your Trusted Bag Manufacturing Partner in Xiamen</strong></p>
+            
+            <p>Founded in 2012, Xmhuamin bags has grown into a professional bag supplier based in Xiamen, China, serving customers around the world with a wide variety of products including backpacks, shopping bags, travel bags, promotional bags, ladies' bags, and more. We also welcome OEM projects and work closely with clients to bring their own designs to life.</p>
+            
+            <h3 style="margin-top: 30px; margin-bottom: 10px; color: #1a1a2e;">Design Support Tailored to You</h3>
+            <p>Our in-house design team is ready to support your project from concept to completion, developing the right products based on your budget and specific requirements.</p>
+            
+            <h3 style="margin-top: 30px; margin-bottom: 10px; color: #1a1a2e;">Factory Strength You Can Rely On</h3>
+            <p>Our 7,000-square-meter factory in Xiamen is equipped with more than 400 sets of machinery for printing, cutting, sewing, packaging, and other processes, and staffed by over 150 skilled workers. This enables us to achieve a monthly production capacity of over 100,000 units.</p>
+            
+            <h3 style="margin-top: 30px; margin-bottom: 10px; color: #1a1a2e;">Certified Quality, Proven Experience</h3>
+            <p>Over the years, we have obtained BSCI, ISO9000, and SGS certifications. Combining attractive design, competitive pricing, advanced technology, superior quality, and excellent service, we have built long-term business relationships with clients across the US, the UK, Canada, Germany, Italy, South Korea, Iceland, the Netherlands, and other countries.</p>
+            
+            <h3 style="margin-top: 30px; margin-bottom: 10px; color: #1a1a2e;">Our Mission</h3>
+            <p>At Xmhuamin bags, our mission is to help people be the focus wherever they go.</p>
+            
+            <div style="margin-top: 30px; padding: 20px; background: #e8eaf0; border-left: 4px solid #1a1a2e; font-weight: bold; font-size: 18px;">
+                Contact us today to start your sourcing needs immediately!
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+        <div class="contact-info">
+            <p><strong>Email:</strong> sales@xmhuamin.com</p>
+            <p><strong>WeChat:</strong> +86 15716016068</p>
+            <p><strong>Address:</strong> Xiang Fu 3rd, Xiangan District, Xiamen, Fujian, China</p>
+            <p style="margin-top: 25px; font-size: 16px; color: #666;">
+                Ready to start your project? Send us an inquiry and we'll respond within 24 hours.
+            </p>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>&copy; 2026 Xmhuamin Bags. All rights reserved.</p>
+        <p style="margin-top: 10px; font-size: 12px; color: #666;">
+            Professional Bag Manufacturer in Xiamen, China
+        </p>
+    </footer>
+
+</body>
+</html>
